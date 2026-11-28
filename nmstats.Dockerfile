@@ -31,6 +31,9 @@ COPY --from=publish /app/publish /app
 
 USER $APP_UID
 
+# Disable the diagnostics IPC pipe in production.
+ENV DOTNET_EnableDiagnostics=0
+
 LABEL org.opencontainers.image.source="https://github.com/BUTR/BUTR.NexusModsStats"
 EXPOSE 8080/tcp
 
